@@ -1,0 +1,215 @@
+
+#defaultPress: 50
+#defaultDelay: 10
+
+key_macros_red:
+  "01":
+    loop: True
+    loopDelay: 300
+    keys:
+    - key: "R"
+    - key: "E"
+    - key: "D"
+    - key: "Space"
+
+  "11":
+    loop: False
+    duration: 1
+    delay: 1
+    keys:
+    - key: "/"
+    - key: "T"
+      extra: 
+      - LeftShift
+    - key: "H"
+    - key: "A"
+    - key: "N"
+    - key: "K"
+    - key: "Y"
+    - key: "O"
+    - key: "U"
+    - key: "Enter"
+
+key_macros:
+  # "red":
+  #   loop: True
+  #   loopDelay: 300
+  #   keys:
+  #   - key: ShiftRed
+  #     mod: ShiftRed
+
+  # "wheelF":
+  #   loop: True
+  #   loopDelay: 300
+  #   keys:
+  #   - key: ShiftF
+  #     mod: ShiftF
+
+  # "wheelB":
+  #   loop: True
+  #   loopDelay: 300
+  #   keys:
+  #   - key: ShiftB
+  #     mod: ShiftB
+
+  # "wheel":
+  #   keys:
+  #   - key: NoShift
+  #     mod: NoShift
+
+  # "up":
+  #   keys: 
+  #   - key: KeyUp
+  # "down":
+  #   keys: 
+  #   - key: KeyDown
+  # "left":
+  #   keys: 
+  #   - key: KeyLeft
+  # "right":
+  #   keys: 
+  #   - key: KeyRight
+
+  # "01":
+  #   loop: True
+  #   loopDelay: 300
+  #   keys:
+  #   - key: A
+  #     mod: Down
+  #     delay: 100
+  #   - key: A
+  #     mod: Up 
+  #     delay: 100
+
+  #   - key: "="
+  #     mod: Press  # Default 
+  #     duration: 100 # Default
+  #     delay: 100   # After Delay
+
+
+  "02":
+    loop: True
+#    loopDelay: 300
+    toggle: true
+    duration: 5
+    delay: 500
+    keys:
+    - key: A
+    - key: B
+    - key: C
+
+
+  "03":
+    loop: True
+    loopDelay: 30
+    keys:
+    - key: A
+      mod: Down
+      delay: 10
+    - key: A
+      mod: Up 
+      delay: 10
+
+    - key: "="
+      mod: Press  # Default 
+      duration: 10 # Default
+      delay: 10   # After Delay
+
+  "04":
+    loop: True
+    loopDelay: 30
+    keys:
+    - key: A
+    - key: "="
+    - key: B
+      extra:
+      - LeftShift
+    - key: "="
+    - key: C
+    - key: "="
+
+
+  "05":
+    keys:
+    - key: "5"
+
+  "06":
+    keys:
+    - key: "6"
+
+  "07":
+    keys:
+    - key: "7"
+
+  "08":
+    loop: True
+    loopDelay: 600
+    duration: 5
+    delay : 1
+    keys:
+    - key: "6"
+    - key: "0"
+    - key: "6"
+    - key: "8"
+    - key: "6"
+    - key: "2"
+    - key: "9"
+    - key: "3"
+    - key: "3"
+
+  "09":
+    keys:
+    - key: "9"
+
+  "10":
+    keys:
+    - key: "A"
+
+  "11":
+    loop: true
+    loopDelay: 300
+    keys:
+    - key: "X"
+    - key: "Space"
+    - key: "Z"
+
+  "12":
+    loop: true
+    keys:
+    - key: "C"
+    - key: "X"
+    - key: "Space"
+
+  "13":
+    loop: true
+    keys:
+    - key: "D"
+
+  "14":
+    loop: false
+    delay: 0
+    duration: 50
+    keys:
+    - key: "H"
+      delay: 1600
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
+    - key: "space"
