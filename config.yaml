@@ -2,6 +2,8 @@
 #defaultPress: 50
 #defaultDelay: 10
 
+passThroughDefault: true
+
 key_macros_red:
   "01":
     loop: True

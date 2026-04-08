@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 
@@ -15,6 +16,10 @@ const (
 	WheelForward  = 1001
 	WheelBackward = 1000
 )
+
+var WCMutex sync.Mutex
+
+var watchCount = 0
 
 // Listing accessible input devices.
 func FindNostromoInputDevices() ([]*evdev.InputDevice, error) {
@@ -33,6 +38,70 @@ func FindNostromoInputDevices() ([]*evdev.InputDevice, error) {
 	}
 
 	return NostromoDevices, err
+}
+
+func FindAllRelaventDevices(Vendor uint16, Product uint16, Support []string, ch chan<- *evdev.InputEvent) error {
+
+	for {
+		WCMutex.Lock()
+		wc := watchCount
+		WCMutex.Unlock()
+		if wc == 0 {
+			FindAllRelaventDevicesX(Vendor, Product, Support, ch)
+		}
+		time.Sleep(2 * time.Second)
+	}
+}
+
+func FindAllRelaventDevicesX(Vendor uint16, Product uint16, Support []string, ch chan<- *evdev.InputEvent) error {
+	devs, err := evdev.ListInputDevices()
+	if err != nil {
+		return err
+	}
+
+DevLoop:
+	for _, dev := range devs {
+		if !(dev.Vendor == uint16(Vendor) && dev.Product == uint16(Product)) {
+			continue DevLoop
+		}
+
+	SupportLoop:
+		for _, s := range Support {
+			cap, ok := dev.Capabilities[s]
+			if !ok {
+				continue DevLoop
+			}
+			for _, v := range cap {
+				if len(v) > 0 {
+					// There are some actual keys supported
+					continue SupportLoop
+				}
+			}
+			break SupportLoop
+		}
+
+		// Reach here and device supports all required
+		fmt.Printf("Found %s device %s\n", Support[0], dev.Fn)
+		log.Infof("%s %s %s %v", dev.Fn, dev.Name, dev.Phys, Support)
+		hint = false
+		go WatchDevice2(dev, ch)
+	}
+	return nil
+}
+
+func WatchDevice2(dev *evdev.InputDevice, ch chan<- *evdev.InputEvent) error {
+	WCMutex.Lock()
+	watchCount += 1
+	WCMutex.Unlock()
+	_, ok := dev.Capabilities["EV_LED"]
+	if ok {
+		SetLedDevice(dev)
+	}
+	WatchInputKeyboard(dev, ch)
+	WCMutex.Lock()
+	watchCount -= 1
+	WCMutex.Unlock()
+	return fmt.Errorf("Watch stopped")
 }
 
 var hint = false

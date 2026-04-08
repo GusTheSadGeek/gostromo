@@ -1,5 +1,10 @@
 package config
 
+var passThroughDefaultConfig string = `
+  
+
+`
+
 var defaultConfig string = `
 
 vendor: 0x50d
@@ -8,6 +13,10 @@ product: 0x815
 defaultDelay: 51
 defaultDuration: 62
 defaultLoopDelay: 43
+
+ledRed: LED_NUML
+ledGreen: LED_CAPSL
+redBlue: LED_SCROLL
 
 key_macros:
   "red":

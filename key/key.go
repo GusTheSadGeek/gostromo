@@ -2,6 +2,7 @@ package key
 
 import (
 	"fmt"
+	"strings"
 	"sync"
 	"time"
 
@@ -358,11 +359,16 @@ func InitKeys(configPath string) {
 	time.Sleep(10 * time.Millisecond)
 
 	for k, v := range cfg.KeyMakros {
-		q, ok := LookUp1[k]
-		if ok {
+		if strings.HasPrefix(k, "KEY_") {
+			q := uint16(evdev.Ecode(k))
 			Keys[q] = NewKey(q, &v)
 		} else {
-			log.Warnf("Unexpected key macro [ '%s' ]", k)
+			q, ok := LookUp1[k]
+			if ok {
+				Keys[q] = NewKey(q, &v)
+			} else {
+				log.Warnf("Unexpected key macro [ '%s' ]", k)
+			}
 		}
 	}
 	for k, v := range cfg.RedMakros {

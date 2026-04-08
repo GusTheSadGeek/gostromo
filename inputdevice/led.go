@@ -3,6 +3,7 @@ package inputdevice
 import (
 	"time"
 
+	"github.com/GusTheSadGeek/gostromo/config"
 	"github.com/grafov/evdev"
 )
 
@@ -37,13 +38,19 @@ func SetLEDS(v uint8) {
 }
 
 func RedLED(val int) {
-	setLED(evdev.LED_NUML, val)
+	c := config.GetConfig("")
+	l := uint16(evdev.Ecode(c.RedLed))
+	setLED(l, val)
 }
 func BlueLED(val int) {
-	setLED(evdev.LED_SCROLLL, val)
+	c := config.GetConfig("")
+	l := uint16(evdev.Ecode(c.RedLed))
+	setLED(l, val)
 }
 func GreenLED(val int) {
-	setLED(evdev.LED_CAPSL, val)
+	c := config.GetConfig("")
+	l := uint16(evdev.Ecode(c.RedLed))
+	setLED(l, val)
 }
 
 func Flash(val uint8, d int, count int) {

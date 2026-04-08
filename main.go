@@ -63,10 +63,12 @@ func main() {
 
 	cfg := config.GetConfig(configPath)
 
-	// One device does keys
-	go inputdevice.WatchDevice(cfg.VendorCode, cfg.ProductCode, []string{"EV_KEY"}, inputChan)
-	// One device does LEDs and Wheel
-	go inputdevice.WatchDevice(cfg.VendorCode, cfg.ProductCode, []string{"EV_LED", "EV_REL"}, inputChan)
+	go inputdevice.FindAllRelaventDevices(cfg.VendorCode, cfg.ProductCode, []string{"EV_KEY"}, inputChan)
+
+	// // One device does keys
+	// go inputdevice.WatchDevice(cfg.VendorCode, cfg.ProductCode, []string{"EV_KEY"}, inputChan)
+	// // One device does LEDs and Wheel
+	// go inputdevice.WatchDevice(cfg.VendorCode, cfg.ProductCode, []string{"EV_LED", "EV_REL"}, inputChan)
 
 	// This is the virtual device all the generated keys will be sent from
 	virtualkeyboard.Start()
@@ -80,7 +82,12 @@ func main() {
 		if ok {
 			k.KeyEvent(a)
 		} else {
-			fmt.Printf("Un handled key %s\n", a)
+			if cfg.PassThroughDefault {
+				fmt.Printf("%v\n", a)
+				virtualkeyboard.PassThrough(a)
+			} else {
+				fmt.Printf("Un handled key %s\n", a)
+			}
 		}
 	}
 }

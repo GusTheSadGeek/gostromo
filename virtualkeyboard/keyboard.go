@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/GusTheSadGeek/gostromo/state"
+	"github.com/grafov/evdev"
 	"github.com/sashko/go-uinput"
 	log "github.com/sirupsen/logrus"
 )
@@ -200,6 +201,17 @@ func SendKeyUp(key string) {
 		if state.GetDebug() {
 			fmt.Printf(",")
 		}
+	}
+}
+
+func PassThrough(event *evdev.InputEvent) {
+	q := KeyEvent{
+		Key: event.Code,
+		Op:  int(event.Value),
+	}
+	keyChan <- &q
+	if state.GetDebug() {
+		fmt.Printf(",")
 	}
 }
 

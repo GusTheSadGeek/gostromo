@@ -1,0 +1,193 @@
+
+
+#Use "lsusb"  to find codes
+
+# N 52
+#vendor: 0x50d
+#product: 0x815
+
+# Gus Keyboard
+#vendor: 0xfeed
+#product: 0x0000
+
+#Microdia USB DEVICE
+vendor: 0x0c45
+product: 0x6511 
+
+# All numbers are 100th sec
+
+defaultDelay: 10
+defaultDuration: 10
+defaultLoopDelay: 10 
+
+passThroughDefault: true
+mouseDevice : false
+
+ledRed: LED_NUML
+ledGreen: LED_CAPSL
+redBlue: LED_SCROLL
+
+key_macros:
+
+  "KEY_KP0":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "A"
+      - key: "B"
+
+  "KEY_KP1":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KP2":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KP3":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KP4":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KP5":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KP6":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KP7":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KP8":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KP9":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+
+  "KEY_KPDOT":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KPENTER":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KPPLUS":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KPMINUS":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_NUMLOCK":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "N"
+      - key: "U"
+      - key: "M"
+      - key: "L"
+
+  "KEY_KPASTERISK":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+  "KEY_KPSLASH":
+    delay: 1
+    loopDelay: 1
+    duration: 1
+    loop: true
+    keys:
+      - key: "1"
+
+
+  # "KEY_KP6":
+  #   loop: True
+  #   loopDelay: 300
+  #   keys:
+  #   - key: ShiftRed
+  #     mod: ShiftRed
+
+  # "KEY_KP7":
+  #   loop: True
+  #   loopDelay: 300
+  #   keys:
+  #   - key: ShiftGreen
+  #     mod: ShiftGreen
+
+  # "KEY_KP8":
+  #   loop: True
+  #   loopDelay: 300
+  #   keys:
+  #   - key: ShiftBlue
+  #     mod: ShiftBlue
